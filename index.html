@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZUNO Mobile Preview</title>
+<style>
+:root{--bg:#09080f;--panel:#171521;--line:#292438;--purple:#7925f5;--muted:#aaa5b7;--white:#f8f6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif;padding-bottom:82px}
+header{padding:17px 16px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#09080ff2;z-index:5}
+.logo{font-size:30px;font-weight:900;font-style:italic;letter-spacing:-1px}.logo:after{content:"";display:block;height:3px;background:var(--purple);width:72px;margin-top:1px}
+.head-actions{display:flex;gap:18px;font-size:22px;align-items:center}.circle{width:38px;height:38px;border-radius:50%;background:#312044;border:2px solid var(--purple);display:grid;place-items:center}
+.search{margin:8px 16px 15px;background:#191622;border:1px solid #302a40;border-radius:28px;padding:14px 17px;color:#b9b3c5}
+.stories{display:flex;gap:16px;overflow-x:auto;padding:5px 16px 18px;scrollbar-width:none}.story{flex:0 0 66px;text-align:center;font-size:12px}.storypic{width:62px;height:62px;border-radius:50%;border:3px solid var(--purple);background:linear-gradient(135deg,#45305d,#15121e);display:grid;place-items:center;font-size:23px;margin-bottom:7px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:0 16px 15px;scrollbar-width:none}.cat{white-space:nowrap;border:1px solid var(--line);background:#191622;color:white;border-radius:22px;padding:11px 15px;font-weight:700}.cat.active{background:var(--purple);border-color:var(--purple)}
+main{padding:0 14px;max-width:680px;margin:auto}.page{display:none}.page.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}.thumb{height:190px;background:linear-gradient(135deg,#5a2b86,#181326);display:flex;align-items:center;justify-content:center;font-size:48px}.postbody{padding:12px}.muted{color:var(--muted);font-size:13px}.title{font-weight:700;margin:5px 0}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.twocol .thumb{height:130px;font-size:36px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 12px}.smallcard{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}.smallcard .thumb{height:125px}.smallcard .postbody{padding:10px}.livebadge{display:inline-block;background:#e3264f;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:bold}.newsrow{display:flex;gap:12px;padding:12px;border-bottom:1px solid var(--line)}.newsicon{width:82px;min-width:82px;height:72px;border-radius:10px;background:#30233f;display:grid;place-items:center;font-size:27px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#100e18;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px 13px;z-index:6}.bottom button{background:none;border:0;color:#b8b2c4;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}.bottom b{font-size:23px}.bottom .selected{color:#a66cff}.create{background:var(--purple)!important;color:white!important;border-radius:50%;width:52px;height:52px;margin-top:-18px;justify-content:center}.back{background:#211a30;color:white;border:0;border-radius:20px;padding:9px 13px;margin:4px 0 14px}.empty{padding:22px;text-align:center;color:var(--muted)}
+</style>
+<style>
+.comment-tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.comment-tools button{background:#29213a;border:1px solid #49365f;color:#eee;border-radius:18px;padding:7px 11px;font-size:12px}
+.comment-box{display:none;margin-top:10px;padding:10px;background:#100e18;border:1px solid #30283e;border-radius:12px}
+.comment-box.open{display:block}
+.comment-input{width:100%;padding:10px;background:#1b1725;color:#fff;border:1px solid #49365f;border-radius:9px}
+.comment-list{font-size:13px;color:#ddd;margin-top:9px}
+.comment-item{padding:7px 0;border-top:1px solid #30283e;overflow-wrap:anywhere}
+.sticker-picks{display:none;gap:6px;flex-wrap:wrap;margin:8px 0}
+.sticker-picks.show{display:flex}
+.sticker-picks button{font-size:21px;padding:5px 9px}
+</style>
+</head>
+<body>
+<section id="signup" class="page active" style="display:block;max-width:520px;margin:34px auto;padding:18px">
+  <div class="card" style="padding:24px">
+    <div class="logo" style="text-align:center;margin:8px auto 22px;width:max-content">ZUNO</div>
+    <h1 style="text-align:center;margin-bottom:6px">Create your account</h1>
+    <p class="muted" style="text-align:center;margin-bottom:22px">Join ZUNO. Your world. Your people.</p>
+    <label for="signupname">Username</label>
+    <input id="signupname" autocomplete="username" placeholder="Choose a username" style="width:100%;padding:13px;margin:8px 0 14px;background:#100d18;color:white;border:1px solid #403451;border-radius:10px">
+    <label for="signupemail">Email</label>
+    <input id="signupemail" type="email" autocomplete="email" placeholder="you@example.com" style="width:100%;padding:13px;margin:8px 0 14px;background:#100d18;color:white;border:1px solid #403451;border-radius:10px">
+    <label for="signuppassword">Password</label>
+    <input id="signuppassword" type="password" autocomplete="new-password" placeholder="Create a password" style="width:100%;padding:13px;margin:8px 0 14px;background:#100d18;color:white;border:1px solid #403451;border-radius:10px">
+    <label style="display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#c7c1d2;margin:8px 0 16px"><input id="signupterms" type="checkbox" style="width:auto;margin:2px 0"> I agree to follow the ZUNO community rules and keep my account information private.</label>
+    <button class="cat active" style="width:100%;padding:14px" onclick="signupDemo()">Create Account</button>
+    <p id="signupmessage" class="muted" style="text-align:center;min-height:18px"></p>
+    <div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:#aaa5b7;font-size:12px"><span style="height:1px;background:#403451;flex:1"></span>OR SIGN UP WITH<span style="height:1px;background:#403451;flex:1"></span></div>
+    <button type="button" onclick="providerDemo('Google')" style="width:100%;padding:13px;margin:5px 0;background:#211c2c;border:1px solid #403451;border-radius:11px;color:white;font-weight:700">🌐 Continue with Google</button>
+    <button type="button" onclick="providerDemo('Apple')" style="width:100%;padding:13px;margin:5px 0;background:#211c2c;border:1px solid #403451;border-radius:11px;color:white;font-weight:700"> Continue with Apple</button>
+    <button type="button" onclick="providerDemo('Microsoft')" style="width:100%;padding:13px;margin:5px 0;background:#211c2c;border:1px solid #403451;border-radius:11px;color:white;font-weight:700">▦ Continue with Microsoft</button>
+    <p style="text-align:center;font-size:13px;color:#aaa5b7">Already have an account? <a href="#" onclick="document.getElementById('signupmessage').textContent='Sign-in is not connected in this preview.';return false" style="color:#b78aff">Log in</a></p>
+    <p class="muted" style="font-size:11px;text-align:center">Test preview only. No account is created and no information is sent or saved.</p>
+  </div>
+</section>
+<div id="app" style="display:none">
+<header><div class="logo">ZUNO</div><div class="head-actions"><span>⌕</span><span>♧</span><div class="circle">☺</div></div></header>
+<div class="search">⌕ &nbsp; Search on ZUNO...</div>
+<div class="stories">
+<div class="story"><div class="storypic">＋</div>Your Story</div><div class="story"><div class="storypic">🚗</div>Alex</div><div class="story"><div class="storypic">👩</div>Mia</div><div class="story"><div class="storypic">🌆</div>Jayden</div><div class="story"><div class="storypic">🐶</div>Sophie</div><div class="story"><div class="storypic">🌅</div>David</div>
+</div>
+<div class="categories">
+<button class="cat active" data-target="home">⌂ For You</button><button class="cat" data-target="videos">▶ Videos</button><button class="cat" data-target="shorts">ϟ Shorts</button><button class="cat" data-target="live">◉ Live</button><button class="cat" data-target="games">🎮 Games</button><button class="cat" data-target="news">▤ News</button>
+</div>
+<main>
+<section id="home" class="page active">
+<div class="card"><div class="thumb">🌇</div><div class="postbody"><div class="title">Nature Vibes ☑</div>The Most Beautiful Sunset Ever 🌅<div class="muted">1.4M views · 2 days ago</div></div></div>
+<div class="twocol">
+<div class="smallcard" onclick="go('shorts')"><div class="thumb">🐶</div><div class="postbody"><b>ϟ Shorts</b><div class="title">Cute dog 🐶❤️</div><div class="muted">6.2M views</div></div></div>
+<div class="smallcard" onclick="go('live')"><div class="thumb">🎥</div><div class="postbody"><span class="livebadge">LIVE</span><div class="title">Chillin & Talking!</div><div class="muted">12.5K watching</div></div></div>
+</div>
+<div class="twocol" style="margin-top:14px">
+<div class="smallcard" onclick="go('games')"><div class="postbody"><b>🎮 Games　See all ›</b></div><div class="thumb">🎮</div><div class="postbody"><b>Popular games</b><div class="muted">Explore and play</div></div></div>
+<div class="smallcard" onclick="go('news')"><div class="postbody"><b>▤ News　See all ›</b></div><div class="thumb">📰</div><div class="postbody"><b>What's happening?</b><div class="muted">Latest stories</div></div></div>
+</div></section>
+<section id="videos" class="page"><button class="back" onclick="go('home')">← Home</button><h2>Videos</h2><div class="card"><div class="thumb">▶️</div><div class="postbody"><b>Featured videos</b><p class="muted">Watch videos from creators and channels you follow.</p></div></div><div class="card"><div class="thumb">🎬</div><div class="postbody"><b>Recommended for you</b><div class="muted">Video recommendations preview</div></div></div></section>
+<section id="shorts" class="page"><button class="back" onclick="go('home')">← Home</button><h2>Shorts</h2><div class="card"><div class="thumb" style="height:340px">🐶</div><div class="postbody"><b>Quick clips, made to watch</b><div class="muted">Short-form video feed preview</div></div></div></section>
+<section id="live" class="page"><button class="back" onclick="go('home')">← Home</button><h2>Live now</h2><div class="card"><div class="thumb">🔴 🎥</div><div class="postbody"><span class="livebadge">LIVE</span><div class="title">Chillin & Talking!</div><div class="muted">12.5K watching · Live stream preview</div></div></div></section>
+<section id="games" class="page"><button class="back" onclick="go('home')">← Home</button><h2>Games</h2><p class="muted">Discover games and community favorites.</p>
+<div class="card postbody"><b>Want to make your own game?</b><p class="muted">Create a game idea and preview its listing on ZUNO.</p><button class="cat active" onclick="document.getElementById('gamecreator').style.display='block';">＋ Create a Game</button></div>
+<div id="gamecreator" class="card postbody" style="display:none"><h3>Game Creator</h3><label for="gname">Game name</label><input id="gname" placeholder="Name your game" style="width:100%;padding:12px;margin:8px 0;background:#100d18;color:white;border:1px solid #403451;border-radius:10px"><label for="ggenre">Game category</label><select id="ggenre" style="width:100%;padding:12px;margin:8px 0;background:#100d18;color:white;border:1px solid #403451;border-radius:10px"><option>Adventure</option><option>Obby / Platformer</option><option>Racing</option><option>Simulation</option><option>Roleplay</option><option>Puzzle</option><option>Other</option></select><label for="gdesc">Description</label><textarea id="gdesc" placeholder="Describe your game idea..." style="width:100%;padding:12px;margin:8px 0;min-height:85px;background:#100d18;color:white;border:1px solid #403451;border-radius:10px"></textarea><button class="cat active" onclick="createGame()">Preview Game</button><div id="gamepreview" class="muted" style="margin-top:12px"></div></div>
+<div class="twocol"><div class="smallcard"><div class="thumb">🧱</div><div class="postbody"><b>Roblox</b><div class="muted">Explore games</div></div></div><div class="smallcard"><div class="thumb">⛏️</div><div class="postbody"><b>Minecraft</b><div class="muted">Explore games</div></div></div><div class="smallcard"><div class="thumb">🏝️</div><div class="postbody"><b>Fortnite</b><div class="muted">Explore games</div></div></div><div class="smallcard"><div class="thumb">🏎️</div><div class="postbody"><b>Racing</b><div class="muted">Explore games</div></div></div></div></section>
+<section id="news" class="page"><button class="back" onclick="go('home')">← Home</button><h2>News</h2><p class="muted">Browse the latest headlines.</p><div class="card"><div class="newsrow"><div class="newsicon">🌎</div><div><b>Top stories today</b><div class="muted">A news feed preview for ZUNO.</div></div></div><div class="newsrow"><div class="newsicon">💻</div><div><b>Technology updates</b><div class="muted">New products and technology.</div></div></div><div class="newsrow"><div class="newsicon">🎮</div><div><b>Gaming news</b><div class="muted">Updates from the gaming world.</div></div></div></div></section>
+</main>
+<nav class="bottom"><button class="selected" onclick="go('home')"><b>⌂</b>Home</button><button onclick="go('videos')"><b>⌕</b>Explore</button><button class="create" onclick="alert('Create Post preview')"><b>＋</b></button><button onclick="alert('Messages are a preview only')"><b>▢</b>Messages</button><button onclick="alert('Profile preview')"><b>♙</b>Profile</button></nav>
+</div>
+<script>
+function addCommentFeatures(){
+ document.querySelectorAll('#app .card, #app .smallcard').forEach((card,index)=>{
+   if(card.querySelector('.comment-tools')) return;
+   const body=card.querySelector('.postbody') || card;
+   const tools=document.createElement('div');tools.className='comment-tools';
+   const toggle=document.createElement('button');toggle.textContent='💬 Comment';
+   const panel=document.createElement('div');panel.className='comment-box';
+   const input=document.createElement('input');input.className='comment-input';input.placeholder='Write a comment...';input.maxLength=300;
+   const actions=document.createElement('div');actions.className='comment-tools';
+   const send=document.createElement('button');send.textContent='Post comment';
+   const sticker=document.createElement('button');sticker.textContent='😊 Stickers';
+   const gif=document.createElement('button');gif.textContent='GIF';
+   const picks=document.createElement('div');picks.className='sticker-picks';
+   ['😀','😂','😍','🎮','💜','🔥','👏','🐶','✨','👍'].forEach(emoji=>{
+     const b=document.createElement('button');b.type='button';b.textContent=emoji;
+     b.addEventListener('click',()=>{input.value+=emoji;input.focus();});picks.appendChild(b);
+   });
+   const gifNote=document.createElement('div');gifNote.className='muted';gifNote.style.display='none';gifNote.textContent='GIF search will be available when a GIF service is connected. You can add a sticker above for this preview.';
+   const list=document.createElement('div');list.className='comment-list';
+   toggle.addEventListener('click',e=>{e.stopPropagation();panel.classList.toggle('open');});
+   sticker.addEventListener('click',e=>{e.stopPropagation();picks.classList.toggle('show');gifNote.style.display='none';});
+   gif.addEventListener('click',e=>{e.stopPropagation();gifNote.style.display=gifNote.style.display==='none'?'block':'none';picks.classList.remove('show');});
+   send.addEventListener('click',e=>{
+     e.stopPropagation();const value=input.value.trim();if(!value)return;
+     const item=document.createElement('div');item.className='comment-item';item.textContent='You: '+value;list.appendChild(item);const key='zuno_comments_'+index;const saved=JSON.parse(localStorage.getItem(key)||'[]');saved.push(value);localStorage.setItem(key,JSON.stringify(saved));input.value='';
+   });
+   panel.addEventListener('click',e=>e.stopPropagation());
+   actions.append(sticker,gif,send);panel.append(input,actions,picks,gifNote,list);tools.append(toggle);body.append(tools,panel);
+   const saved=JSON.parse(localStorage.getItem('zuno_comments_'+index)||'[]');saved.forEach(value=>{const item=document.createElement('div');item.className='comment-item';item.textContent='You: '+value;list.appendChild(item);});
+ });
+}
+function providerDemo(provider){document.getElementById('signupmessage').textContent=provider+' sign-up is shown for preview only. Provider authentication is not connected.';}
+function signupDemo(){const name=document.getElementById('signupname').value.trim();const email=document.getElementById('signupemail').value.trim();const pass=document.getElementById('signuppassword').value;const terms=document.getElementById('signupterms').checked;const msg=document.getElementById('signupmessage');if(!name||!email||!pass){msg.textContent='Please fill in all fields.';return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please enter a valid email address.';return;}if(pass.length<8){msg.textContent='Use a password with at least 8 characters.';return;}if(!terms){msg.textContent='Please agree to the community rules to continue.';return;}document.getElementById('signup').style.display='none';document.getElementById('app').style.display='block';localStorage.setItem('zuno_demo_user',JSON.stringify({username:name,email:email}));go('home');}
+function createGame(){const name=document.getElementById('gname').value.trim();const desc=document.getElementById('gdesc').value.trim();const genre=document.getElementById('ggenre').value;const out=document.getElementById('gamepreview');if(!name){out.textContent='Please enter a game name first.';return;}out.innerHTML='';const card=document.createElement('div');card.style.cssText='background:#211a30;border:1px solid #49336b;border-radius:12px;padding:12px;margin-top:8px';const title=document.createElement('b');title.textContent=name;const details=document.createElement('p');details.textContent=genre+' · '+(desc||'No description added yet.');details.style.margin='8px 0';const note=document.createElement('small');note.textContent='Game listing preview — not published or playable.';note.style.color='#aaa5b7';card.append(title,details,note);out.appendChild(card);const saved=JSON.parse(localStorage.getItem('zuno_created_games')||'[]');saved.push({name,genre,desc});localStorage.setItem('zuno_created_games',JSON.stringify(saved));}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('active',b.dataset.target===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>go(b.dataset.target)));
+addCommentFeatures();
+</script>
+</body></html>
